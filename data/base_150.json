@@ -1,0 +1,823 @@
+{
+  "meta": {
+    "seed": 42,
+    "utilization_target": 0.4,
+    "skew": 0.0,
+    "total_seats": 354
+  },
+  "diagonal": false,
+  "courses": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08"
+  ],
+  "rooms": [
+    {
+      "id": "R01",
+      "rows": 4,
+      "cols": 8
+    },
+    {
+      "id": "R02",
+      "rows": 6,
+      "cols": 6
+    },
+    {
+      "id": "R03",
+      "rows": 5,
+      "cols": 8
+    },
+    {
+      "id": "R04",
+      "rows": 8,
+      "cols": 4
+    },
+    {
+      "id": "R05",
+      "rows": 7,
+      "cols": 4
+    },
+    {
+      "id": "R06",
+      "rows": 4,
+      "cols": 8
+    },
+    {
+      "id": "R07",
+      "rows": 8,
+      "cols": 5
+    },
+    {
+      "id": "R08",
+      "rows": 8,
+      "cols": 4
+    },
+    {
+      "id": "R09",
+      "rows": 8,
+      "cols": 5
+    },
+    {
+      "id": "R10",
+      "rows": 7,
+      "cols": 6
+    }
+  ],
+  "students": [
+    {
+      "id": 0,
+      "roll": "STU-0001",
+      "course": "C07"
+    },
+    {
+      "id": 1,
+      "roll": "STU-0002",
+      "course": "C01"
+    },
+    {
+      "id": 2,
+      "roll": "STU-0003",
+      "course": "C07"
+    },
+    {
+      "id": 3,
+      "roll": "STU-0004",
+      "course": "C06"
+    },
+    {
+      "id": 4,
+      "roll": "STU-0005",
+      "course": "C03"
+    },
+    {
+      "id": 5,
+      "roll": "STU-0006",
+      "course": "C02"
+    },
+    {
+      "id": 6,
+      "roll": "STU-0007",
+      "course": "C08"
+    },
+    {
+      "id": 7,
+      "roll": "STU-0008",
+      "course": "C03"
+    },
+    {
+      "id": 8,
+      "roll": "STU-0009",
+      "course": "C01"
+    },
+    {
+      "id": 9,
+      "roll": "STU-0010",
+      "course": "C01"
+    },
+    {
+      "id": 10,
+      "roll": "STU-0011",
+      "course": "C07"
+    },
+    {
+      "id": 11,
+      "roll": "STU-0012",
+      "course": "C05"
+    },
+    {
+      "id": 12,
+      "roll": "STU-0013",
+      "course": "C07"
+    },
+    {
+      "id": 13,
+      "roll": "STU-0014",
+      "course": "C06"
+    },
+    {
+      "id": 14,
+      "roll": "STU-0015",
+      "course": "C05"
+    },
+    {
+      "id": 15,
+      "roll": "STU-0016",
+      "course": "C08"
+    },
+    {
+      "id": 16,
+      "roll": "STU-0017",
+      "course": "C04"
+    },
+    {
+      "id": 17,
+      "roll": "STU-0018",
+      "course": "C05"
+    },
+    {
+      "id": 18,
+      "roll": "STU-0019",
+      "course": "C07"
+    },
+    {
+      "id": 19,
+      "roll": "STU-0020",
+      "course": "C05"
+    },
+    {
+      "id": 20,
+      "roll": "STU-0021",
+      "course": "C07"
+    },
+    {
+      "id": 21,
+      "roll": "STU-0022",
+      "course": "C05"
+    },
+    {
+      "id": 22,
+      "roll": "STU-0023",
+      "course": "C06"
+    },
+    {
+      "id": 23,
+      "roll": "STU-0024",
+      "course": "C01"
+    },
+    {
+      "id": 24,
+      "roll": "STU-0025",
+      "course": "C02"
+    },
+    {
+      "id": 25,
+      "roll": "STU-0026",
+      "course": "C03"
+    },
+    {
+      "id": 26,
+      "roll": "STU-0027",
+      "course": "C01"
+    },
+    {
+      "id": 27,
+      "roll": "STU-0028",
+      "course": "C02"
+    },
+    {
+      "id": 28,
+      "roll": "STU-0029",
+      "course": "C01"
+    },
+    {
+      "id": 29,
+      "roll": "STU-0030",
+      "course": "C03"
+    },
+    {
+      "id": 30,
+      "roll": "STU-0031",
+      "course": "C06"
+    },
+    {
+      "id": 31,
+      "roll": "STU-0032",
+      "course": "C03"
+    },
+    {
+      "id": 32,
+      "roll": "STU-0033",
+      "course": "C03"
+    },
+    {
+      "id": 33,
+      "roll": "STU-0034",
+      "course": "C02"
+    },
+    {
+      "id": 34,
+      "roll": "STU-0035",
+      "course": "C03"
+    },
+    {
+      "id": 35,
+      "roll": "STU-0036",
+      "course": "C08"
+    },
+    {
+      "id": 36,
+      "roll": "STU-0037",
+      "course": "C06"
+    },
+    {
+      "id": 37,
+      "roll": "STU-0038",
+      "course": "C05"
+    },
+    {
+      "id": 38,
+      "roll": "STU-0039",
+      "course": "C02"
+    },
+    {
+      "id": 39,
+      "roll": "STU-0040",
+      "course": "C06"
+    },
+    {
+      "id": 40,
+      "roll": "STU-0041",
+      "course": "C02"
+    },
+    {
+      "id": 41,
+      "roll": "STU-0042",
+      "course": "C04"
+    },
+    {
+      "id": 42,
+      "roll": "STU-0043",
+      "course": "C08"
+    },
+    {
+      "id": 43,
+      "roll": "STU-0044",
+      "course": "C06"
+    },
+    {
+      "id": 44,
+      "roll": "STU-0045",
+      "course": "C05"
+    },
+    {
+      "id": 45,
+      "roll": "STU-0046",
+      "course": "C06"
+    },
+    {
+      "id": 46,
+      "roll": "STU-0047",
+      "course": "C07"
+    },
+    {
+      "id": 47,
+      "roll": "STU-0048",
+      "course": "C07"
+    },
+    {
+      "id": 48,
+      "roll": "STU-0049",
+      "course": "C02"
+    },
+    {
+      "id": 49,
+      "roll": "STU-0050",
+      "course": "C01"
+    },
+    {
+      "id": 50,
+      "roll": "STU-0051",
+      "course": "C03"
+    },
+    {
+      "id": 51,
+      "roll": "STU-0052",
+      "course": "C03"
+    },
+    {
+      "id": 52,
+      "roll": "STU-0053",
+      "course": "C02"
+    },
+    {
+      "id": 53,
+      "roll": "STU-0054",
+      "course": "C08"
+    },
+    {
+      "id": 54,
+      "roll": "STU-0055",
+      "course": "C08"
+    },
+    {
+      "id": 55,
+      "roll": "STU-0056",
+      "course": "C03"
+    },
+    {
+      "id": 56,
+      "roll": "STU-0057",
+      "course": "C06"
+    },
+    {
+      "id": 57,
+      "roll": "STU-0058",
+      "course": "C04"
+    },
+    {
+      "id": 58,
+      "roll": "STU-0059",
+      "course": "C08"
+    },
+    {
+      "id": 59,
+      "roll": "STU-0060",
+      "course": "C04"
+    },
+    {
+      "id": 60,
+      "roll": "STU-0061",
+      "course": "C03"
+    },
+    {
+      "id": 61,
+      "roll": "STU-0062",
+      "course": "C02"
+    },
+    {
+      "id": 62,
+      "roll": "STU-0063",
+      "course": "C05"
+    },
+    {
+      "id": 63,
+      "roll": "STU-0064",
+      "course": "C03"
+    },
+    {
+      "id": 64,
+      "roll": "STU-0065",
+      "course": "C05"
+    },
+    {
+      "id": 65,
+      "roll": "STU-0066",
+      "course": "C08"
+    },
+    {
+      "id": 66,
+      "roll": "STU-0067",
+      "course": "C04"
+    },
+    {
+      "id": 67,
+      "roll": "STU-0068",
+      "course": "C02"
+    },
+    {
+      "id": 68,
+      "roll": "STU-0069",
+      "course": "C08"
+    },
+    {
+      "id": 69,
+      "roll": "STU-0070",
+      "course": "C05"
+    },
+    {
+      "id": 70,
+      "roll": "STU-0071",
+      "course": "C01"
+    },
+    {
+      "id": 71,
+      "roll": "STU-0072",
+      "course": "C01"
+    },
+    {
+      "id": 72,
+      "roll": "STU-0073",
+      "course": "C01"
+    },
+    {
+      "id": 73,
+      "roll": "STU-0074",
+      "course": "C06"
+    },
+    {
+      "id": 74,
+      "roll": "STU-0075",
+      "course": "C07"
+    },
+    {
+      "id": 75,
+      "roll": "STU-0076",
+      "course": "C04"
+    },
+    {
+      "id": 76,
+      "roll": "STU-0077",
+      "course": "C01"
+    },
+    {
+      "id": 77,
+      "roll": "STU-0078",
+      "course": "C04"
+    },
+    {
+      "id": 78,
+      "roll": "STU-0079",
+      "course": "C08"
+    },
+    {
+      "id": 79,
+      "roll": "STU-0080",
+      "course": "C05"
+    },
+    {
+      "id": 80,
+      "roll": "STU-0081",
+      "course": "C08"
+    },
+    {
+      "id": 81,
+      "roll": "STU-0082",
+      "course": "C07"
+    },
+    {
+      "id": 82,
+      "roll": "STU-0083",
+      "course": "C01"
+    },
+    {
+      "id": 83,
+      "roll": "STU-0084",
+      "course": "C06"
+    },
+    {
+      "id": 84,
+      "roll": "STU-0085",
+      "course": "C06"
+    },
+    {
+      "id": 85,
+      "roll": "STU-0086",
+      "course": "C05"
+    },
+    {
+      "id": 86,
+      "roll": "STU-0087",
+      "course": "C03"
+    },
+    {
+      "id": 87,
+      "roll": "STU-0088",
+      "course": "C06"
+    },
+    {
+      "id": 88,
+      "roll": "STU-0089",
+      "course": "C01"
+    },
+    {
+      "id": 89,
+      "roll": "STU-0090",
+      "course": "C04"
+    },
+    {
+      "id": 90,
+      "roll": "STU-0091",
+      "course": "C04"
+    },
+    {
+      "id": 91,
+      "roll": "STU-0092",
+      "course": "C08"
+    },
+    {
+      "id": 92,
+      "roll": "STU-0093",
+      "course": "C08"
+    },
+    {
+      "id": 93,
+      "roll": "STU-0094",
+      "course": "C03"
+    },
+    {
+      "id": 94,
+      "roll": "STU-0095",
+      "course": "C05"
+    },
+    {
+      "id": 95,
+      "roll": "STU-0096",
+      "course": "C02"
+    },
+    {
+      "id": 96,
+      "roll": "STU-0097",
+      "course": "C08"
+    },
+    {
+      "id": 97,
+      "roll": "STU-0098",
+      "course": "C07"
+    },
+    {
+      "id": 98,
+      "roll": "STU-0099",
+      "course": "C03"
+    },
+    {
+      "id": 99,
+      "roll": "STU-0100",
+      "course": "C06"
+    },
+    {
+      "id": 100,
+      "roll": "STU-0101",
+      "course": "C05"
+    },
+    {
+      "id": 101,
+      "roll": "STU-0102",
+      "course": "C02"
+    },
+    {
+      "id": 102,
+      "roll": "STU-0103",
+      "course": "C07"
+    },
+    {
+      "id": 103,
+      "roll": "STU-0104",
+      "course": "C05"
+    },
+    {
+      "id": 104,
+      "roll": "STU-0105",
+      "course": "C07"
+    },
+    {
+      "id": 105,
+      "roll": "STU-0106",
+      "course": "C05"
+    },
+    {
+      "id": 106,
+      "roll": "STU-0107",
+      "course": "C01"
+    },
+    {
+      "id": 107,
+      "roll": "STU-0108",
+      "course": "C03"
+    },
+    {
+      "id": 108,
+      "roll": "STU-0109",
+      "course": "C01"
+    },
+    {
+      "id": 109,
+      "roll": "STU-0110",
+      "course": "C08"
+    },
+    {
+      "id": 110,
+      "roll": "STU-0111",
+      "course": "C08"
+    },
+    {
+      "id": 111,
+      "roll": "STU-0112",
+      "course": "C07"
+    },
+    {
+      "id": 112,
+      "roll": "STU-0113",
+      "course": "C03"
+    },
+    {
+      "id": 113,
+      "roll": "STU-0114",
+      "course": "C01"
+    },
+    {
+      "id": 114,
+      "roll": "STU-0115",
+      "course": "C08"
+    },
+    {
+      "id": 115,
+      "roll": "STU-0116",
+      "course": "C08"
+    },
+    {
+      "id": 116,
+      "roll": "STU-0117",
+      "course": "C01"
+    },
+    {
+      "id": 117,
+      "roll": "STU-0118",
+      "course": "C04"
+    },
+    {
+      "id": 118,
+      "roll": "STU-0119",
+      "course": "C01"
+    },
+    {
+      "id": 119,
+      "roll": "STU-0120",
+      "course": "C07"
+    },
+    {
+      "id": 120,
+      "roll": "STU-0121",
+      "course": "C07"
+    },
+    {
+      "id": 121,
+      "roll": "STU-0122",
+      "course": "C02"
+    },
+    {
+      "id": 122,
+      "roll": "STU-0123",
+      "course": "C04"
+    },
+    {
+      "id": 123,
+      "roll": "STU-0124",
+      "course": "C05"
+    },
+    {
+      "id": 124,
+      "roll": "STU-0125",
+      "course": "C03"
+    },
+    {
+      "id": 125,
+      "roll": "STU-0126",
+      "course": "C07"
+    },
+    {
+      "id": 126,
+      "roll": "STU-0127",
+      "course": "C04"
+    },
+    {
+      "id": 127,
+      "roll": "STU-0128",
+      "course": "C02"
+    },
+    {
+      "id": 128,
+      "roll": "STU-0129",
+      "course": "C05"
+    },
+    {
+      "id": 129,
+      "roll": "STU-0130",
+      "course": "C06"
+    },
+    {
+      "id": 130,
+      "roll": "STU-0131",
+      "course": "C02"
+    },
+    {
+      "id": 131,
+      "roll": "STU-0132",
+      "course": "C03"
+    },
+    {
+      "id": 132,
+      "roll": "STU-0133",
+      "course": "C08"
+    },
+    {
+      "id": 133,
+      "roll": "STU-0134",
+      "course": "C06"
+    },
+    {
+      "id": 134,
+      "roll": "STU-0135",
+      "course": "C04"
+    },
+    {
+      "id": 135,
+      "roll": "STU-0136",
+      "course": "C05"
+    },
+    {
+      "id": 136,
+      "roll": "STU-0137",
+      "course": "C01"
+    },
+    {
+      "id": 137,
+      "roll": "STU-0138",
+      "course": "C02"
+    },
+    {
+      "id": 138,
+      "roll": "STU-0139",
+      "course": "C03"
+    },
+    {
+      "id": 139,
+      "roll": "STU-0140",
+      "course": "C05"
+    },
+    {
+      "id": 140,
+      "roll": "STU-0141",
+      "course": "C02"
+    },
+    {
+      "id": 141,
+      "roll": "STU-0142",
+      "course": "C02"
+    },
+    {
+      "id": 142,
+      "roll": "STU-0143",
+      "course": "C01"
+    },
+    {
+      "id": 143,
+      "roll": "STU-0144",
+      "course": "C06"
+    },
+    {
+      "id": 144,
+      "roll": "STU-0145",
+      "course": "C02"
+    },
+    {
+      "id": 145,
+      "roll": "STU-0146",
+      "course": "C08"
+    },
+    {
+      "id": 146,
+      "roll": "STU-0147",
+      "course": "C07"
+    },
+    {
+      "id": 147,
+      "roll": "STU-0148",
+      "course": "C01"
+    },
+    {
+      "id": 148,
+      "roll": "STU-0149",
+      "course": "C02"
+    },
+    {
+      "id": 149,
+      "roll": "STU-0150",
+      "course": "C06"
+    }
+  ]
+}
