@@ -21,19 +21,36 @@ sys.setrecursionlimit(10000)
 
 
 class Backtracking:
-    """Plain chronological backtracking.
+    """Backtracking search with optional improvements.
 
-    - Students are picked in their list order.
-    - Seats are tried in their fixed order (room by room, row by row).
-    - Before assigning, we only check the new student against students already seated.
+    With every option switched off this is plain chronological backtracking:
+    - students are picked in their list order,
+    - seats are tried in their fixed order (room by room, row by row),
+    - a new student is only checked against students already seated.
+
+    Options
+    -------
+    use_mrv : Minimum Remaining Values - seat the most constrained student next.
+
+    Key observation used by the heuristics: whether a seat is legal for a
+    student depends only on the student's COURSE (is the seat empty, and is
+    any neighbour from the same course?). So all students of one course share
+    the same set of legal seats, and we can work per course instead of per
+    student, which is much faster.
     """
 
-    def __init__(self, problem, time_limit=60):
+    def __init__(self, problem, time_limit=60, use_mrv=False):
         self.problem = problem
         self.deadline = time.perf_counter() + time_limit
+        self.use_mrv = use_mrv
 
         self.assignment = {}   # student_id -> seat
         self.seat_map = {}     # seat -> student_id (fast "who sits here?" lookup)
+
+        # how many students of each course still need a seat
+        self.remaining = {c: 0 for c in problem.courses}
+        for s in problem.students:
+            self.remaining[s["course"]] += 1
 
         self.best = {}         # largest partial assignment found (returned on timeout)
         self.nodes = 0         # number of assignments made = nodes expanded
@@ -81,10 +98,31 @@ class Backtracking:
     # ---------- choices (later versions override these) ----------
 
     def select_unassigned_student(self):
-        """Pick the first student in the list who has no seat yet."""
+        if not self.use_mrv:
+            # Plain: first student in the list who has no seat yet
+            for s in self.problem.students:
+                if s["id"] not in self.assignment:
+                    return s["id"]
+
+        # MRV: choose the course with the FEWEST legal seats left
+        # ("fail first" - if it is going to fail, find out early)
+        best_course = None
+        best_key = None
+        for course, left in self.remaining.items():
+            if left == 0:
+                continue
+            key = self.mrv_key(course)
+            if best_key is None or key < best_key:
+                best_course, best_key = course, key
+
+        # then any unseated student of that course
         for s in self.problem.students:
-            if s["id"] not in self.assignment:
+            if s["course"] == best_course and s["id"] not in self.assignment:
                 return s["id"]
+
+    def mrv_key(self, course):
+        """Smaller key = chosen first."""
+        return self.count_legal_seats(course)
 
     def order_seats(self, sid):
         """Try seats in their fixed order."""
@@ -98,19 +136,37 @@ class Backtracking:
             return False
         return self.problem.conflicts(sid, seat, self.seat_map) == 0
 
+    def is_legal_for_course(self, course, seat):
+        """Same test as is_consistent, but for 'any student of this course'."""
+        if seat in self.seat_map:
+            return False
+        for nb in self.problem.neighbors(seat):
+            if nb in self.seat_map and self.problem.course_of[self.seat_map[nb]] == course:
+                return False
+        return True
+
+    def count_legal_seats(self, course):
+        return sum(1 for seat in self.problem.seats if self.is_legal_for_course(course, seat))
+
     # ---------- assign / undo ----------
 
     def assign(self, sid, seat):
         self.assignment[sid] = seat
         self.seat_map[seat] = sid
+        self.remaining[self.problem.course_of[sid]] -= 1
 
     def unassign(self, sid):
         seat = self.assignment.pop(sid)
         del self.seat_map[seat]
+        self.remaining[self.problem.course_of[sid]] += 1
 
 
 def solve_plain(problem, time_limit=60):
     return Backtracking(problem, time_limit).run()
+
+
+def solve_mrv(problem, time_limit=60):
+    return Backtracking(problem, time_limit, use_mrv=True).run()
 
 
 solve = solve_plain
