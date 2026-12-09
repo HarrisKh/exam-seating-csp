@@ -30,7 +30,8 @@ class Backtracking:
 
     Options
     -------
-    use_mrv : Minimum Remaining Values - seat the most constrained student next.
+    use_mrv    : Minimum Remaining Values - seat the most constrained student next.
+    use_degree : Degree heuristic - break MRV ties by the most constraining course.
 
     Key observation used by the heuristics: whether a seat is legal for a
     student depends only on the student's COURSE (is the seat empty, and is
@@ -39,10 +40,11 @@ class Backtracking:
     student, which is much faster.
     """
 
-    def __init__(self, problem, time_limit=60, use_mrv=False):
+    def __init__(self, problem, time_limit=60, use_mrv=False, use_degree=False):
         self.problem = problem
         self.deadline = time.perf_counter() + time_limit
         self.use_mrv = use_mrv
+        self.use_degree = use_degree
 
         self.assignment = {}   # student_id -> seat
         self.seat_map = {}     # seat -> student_id (fast "who sits here?" lookup)
@@ -122,7 +124,14 @@ class Backtracking:
 
     def mrv_key(self, course):
         """Smaller key = chosen first."""
-        return self.count_legal_seats(course)
+        legal = self.count_legal_seats(course)
+        if not self.use_degree:
+            return legal
+        # Degree heuristic as tie-breaker: a student is linked (by the
+        # "not next to each other" constraint) to every other unseated
+        # student of the same course. The course with the most unseated
+        # students therefore has the highest degree -> prefer it on a tie.
+        return (legal, -self.remaining[course])
 
     def order_seats(self, sid):
         """Try seats in their fixed order."""
@@ -170,3 +179,7 @@ def solve_mrv(problem, time_limit=60):
 
 
 solve = solve_plain
+
+
+def solve_mrv_degree(problem, time_limit=60):
+    return Backtracking(problem, time_limit, use_mrv=True, use_degree=True).run()
