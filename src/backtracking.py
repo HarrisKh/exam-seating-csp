@@ -32,6 +32,7 @@ class Backtracking:
     -------
     use_mrv    : Minimum Remaining Values - seat the most constrained student next.
     use_degree : Degree heuristic - break MRV ties by the most constraining course.
+    use_lcv    : Least Constraining Value - try the seat that blocks the fewest options first.
 
     Key observation used by the heuristics: whether a seat is legal for a
     student depends only on the student's COURSE (is the seat empty, and is
@@ -40,11 +41,13 @@ class Backtracking:
     student, which is much faster.
     """
 
-    def __init__(self, problem, time_limit=60, use_mrv=False, use_degree=False):
+    def __init__(self, problem, time_limit=60, use_mrv=False, use_degree=False,
+                 use_lcv=False):
         self.problem = problem
         self.deadline = time.perf_counter() + time_limit
         self.use_mrv = use_mrv
         self.use_degree = use_degree
+        self.use_lcv = use_lcv
 
         self.assignment = {}   # student_id -> seat
         self.seat_map = {}     # seat -> student_id (fast "who sits here?" lookup)
@@ -134,8 +137,31 @@ class Backtracking:
         return (legal, -self.remaining[course])
 
     def order_seats(self, sid):
-        """Try seats in their fixed order."""
-        return self.problem.seats
+        if not self.use_lcv:
+            return self.problem.seats      # plain: fixed order
+
+        # LCV: try first the seat that takes away the fewest options
+        # from the students who are still waiting for a seat.
+        course = self.problem.course_of[sid]
+        candidates = [seat for seat in self.problem.seats
+                      if self.is_legal_for_course(course, seat)]
+        position = {seat: i for i, seat in enumerate(candidates)}
+        # tie -> keep the fixed seat order, so results are reproducible
+        return sorted(candidates, key=lambda seat: (self.seats_ruled_out(course, seat), position[seat]))
+
+    def seats_ruled_out(self, course, seat):
+        """How many (course, seat) options disappear if `course` takes `seat`."""
+        lost = 0
+        # 1. the seat itself is gone for every other course that could use it
+        for other, left in self.remaining.items():
+            if other != course and left > 0 and self.is_legal_for_course(other, seat):
+                lost += 1
+        # 2. its neighbours are gone for the rest of the same course
+        if self.remaining[course] > 1:
+            for nb in self.problem.neighbors(seat):
+                if self.is_legal_for_course(course, nb):
+                    lost += 1
+        return lost
 
     # ---------- constraint check ----------
 
@@ -183,3 +209,7 @@ solve = solve_plain
 
 def solve_mrv_degree(problem, time_limit=60):
     return Backtracking(problem, time_limit, use_mrv=True, use_degree=True).run()
+
+
+def solve_mrv_degree_lcv(problem, time_limit=60):
+    return Backtracking(problem, time_limit, use_mrv=True, use_degree=True, use_lcv=True).run()
