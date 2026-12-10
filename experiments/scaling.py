@@ -40,10 +40,10 @@ SOLVERS = {
     "bt_full": BT_SOLVERS["bt_full"],
 }
 
-# Member C's local search is added automatically once src/local_search.py has a solve().
+# Member C's local search solvers (Min-Conflicts and Simulated Annealing).
 try:
-    from src.local_search import solve as ls_solve
-    SOLVERS["local_search"] = ls_solve
+    from src.local_search import SOLVERS as LS_SOLVERS
+    SOLVERS.update(LS_SOLVERS)
 except ImportError:
     pass
 
@@ -52,7 +52,8 @@ LABELS = {
     "bt_plain": "Plain backtracking",
     "bt_mrv_degree_lcv": "MRV+Degree+LCV",
     "bt_full": "Full (MRV+Degree+LCV+FC)",
-    "local_search": "Local search",
+    "ls_min_conflicts": "Min-Conflicts (restarts)",
+    "ls_sa": "Simulated Annealing",
 }
 
 
